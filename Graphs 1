@@ -1,0 +1,47 @@
+A C program to represent a graph using an Adjacency Matrix and display the graph.
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], n, i, j;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("\nAdjacency Matrix:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            printf("%d ", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+output
+Enter number of vertices: 4
+
+Enter adjacency matrix:
+0 1 1 0
+1 0 1 1
+1 1 0 1
+0 1 1 0
+
+Adjacency Matrix:
+0 1 1 0
+1 0 1 1
+1 1 0 1
+0 1 1 0
