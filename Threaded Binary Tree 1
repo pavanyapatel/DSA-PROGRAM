@@ -1,0 +1,136 @@
+A C program to implement a Threaded Binary Tree and perform Inorder Traversal.
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left, *right;
+    int lthread, rthread;
+};
+
+struct node* create(int value)
+{
+    struct node *newnode;
+
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    newnode->data = value;
+    newnode->left = NULL;
+    newnode->right = NULL;
+    newnode->lthread = 1;
+    newnode->rthread = 1;
+
+    return newnode;
+}
+
+struct node* insert(struct node *root, int value)
+{
+    struct node *ptr = root, *parent = NULL;
+    struct node *newnode;
+
+    while(ptr != NULL)
+    {
+        if(value == ptr->data)
+        {
+            printf("Duplicate value not allowed\n");
+            return root;
+        }
+
+        parent = ptr;
+
+        if(value < ptr->data)
+        {
+            if(ptr->lthread == 0)
+                ptr = ptr->left;
+            else
+                break;
+        }
+        else
+        {
+            if(ptr->rthread == 0)
+                ptr = ptr->right;
+            else
+                break;
+        }
+    }
+
+    newnode = create(value);
+
+    if(parent == NULL)
+        return newnode;
+
+    if(value < parent->data)
+    {
+        newnode->left = parent->left;
+        newnode->right = parent;
+        parent->left = newnode;
+        parent->lthread = 0;
+    }
+    else
+    {
+        newnode->right = parent->right;
+        newnode->left = parent;
+        parent->right = newnode;
+        parent->rthread = 0;
+    }
+
+    return root;
+}
+
+struct node* leftmost(struct node *ptr)
+{
+    if(ptr == NULL)
+        return NULL;
+
+    while(ptr->lthread == 0)
+        ptr = ptr->left;
+
+    return ptr;
+}
+
+void inorder(struct node *root)
+{
+    struct node *ptr = leftmost(root);
+
+    while(ptr != NULL)
+    {
+        printf("%d ", ptr->data);
+
+        if(ptr->rthread == 1)
+            ptr = ptr->right;
+        else
+            ptr = leftmost(ptr->right);
+    }
+}
+
+int main()
+{
+    struct node *root = NULL;
+    int n, i, value;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+
+        root = insert(root, value);
+    }
+
+    printf("\nInorder Traversal: ");
+    inorder(root);
+
+    return 0;
+}
+output
+Enter number of nodes: 5
+Enter value: 50
+Enter value: 30
+Enter value: 70
+Enter value: 20
+Enter value: 40
+
+Inorder Traversal: 20 30 40 50 70
