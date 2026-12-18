@@ -1,0 +1,168 @@
+A C program to find the Inorder Predecessor and Inorder Successor of a node in a Threaded Binary Search Tree.
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left, *right;
+    int lthread, rthread;
+};
+
+struct node* create(int value)
+{
+    struct node *newnode = malloc(sizeof(struct node));
+
+    newnode->data = value;
+    newnode->left = NULL;
+    newnode->right = NULL;
+    newnode->lthread = 1;
+    newnode->rthread = 1;
+
+    return newnode;
+}
+
+struct node* insert(struct node *root, int value)
+{
+    struct node *ptr = root, *parent = NULL;
+
+    while(ptr != NULL)
+    {
+        if(value == ptr->data)
+            return root;
+
+        parent = ptr;
+
+        if(value < ptr->data)
+        {
+            if(ptr->lthread == 0)
+                ptr = ptr->left;
+            else
+                break;
+        }
+        else
+        {
+            if(ptr->rthread == 0)
+                ptr = ptr->right;
+            else
+                break;
+        }
+    }
+
+    struct node *newnode = create(value);
+
+    if(parent == NULL)
+        return newnode;
+
+    if(value < parent->data)
+    {
+        newnode->left = parent->left;
+        newnode->right = parent;
+        parent->left = newnode;
+        parent->lthread = 0;
+    }
+    else
+    {
+        newnode->right = parent->right;
+        newnode->left = parent;
+        parent->right = newnode;
+        parent->rthread = 0;
+    }
+
+    return root;
+}
+
+struct node* predecessor(struct node *ptr)
+{
+    if(ptr->lthread == 1)
+        return ptr->left;
+
+    ptr = ptr->left;
+
+    while(ptr->rthread == 0)
+        ptr = ptr->right;
+
+    return ptr;
+}
+
+struct node* successor(struct node *ptr)
+{
+    if(ptr->rthread == 1)
+        return ptr->right;
+
+    ptr = ptr->right;
+
+    while(ptr->lthread == 0)
+        ptr = ptr->left;
+
+    return ptr;
+}
+
+int main()
+{
+    struct node *root = NULL, *ptr;
+    int n, i, value, key;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &value);
+        root = insert(root, value);
+    }
+
+    printf("Enter node to find: ");
+    scanf("%d", &key);
+
+    ptr = root;
+
+    while(ptr != NULL && ptr->data != key)
+    {
+        if(key < ptr->data)
+        {
+            if(ptr->lthread == 1)
+                break;
+            ptr = ptr->left;
+        }
+        else
+        {
+            if(ptr->rthread == 1)
+                break;
+            ptr = ptr->right;
+        }
+    }
+
+    if(ptr == NULL || ptr->data != key)
+    {
+        printf("Node not found");
+        return 0;
+    }
+
+    struct node *pre = predecessor(ptr);
+    struct node *suc = successor(ptr);
+
+    if(pre != NULL)
+        printf("Predecessor = %d\n", pre->data);
+    else
+        printf("No Predecessor\n");
+
+    if(suc != NULL)
+        printf("Successor = %d\n", suc->data);
+    else
+        printf("No Successor\n");
+
+    return 0;
+}
+output
+Enter number of nodes: 5
+50
+30
+70
+20
+40
+
+Enter node to find: 30
+
+Predecessor = 20
+Successor = 40
