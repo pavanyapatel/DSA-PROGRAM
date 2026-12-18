@@ -1,0 +1,39 @@
+A C program to find the sum of all elements in a queue using an array.
+#include <stdio.h>
+#define MAX 5
+
+int main()
+{
+    int queue[MAX], front = 0, rear = -1;
+    int i, n, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter queue elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &queue[i]);
+        rear++;
+    }
+
+    for(i = front; i <= rear; i++)
+    {
+        sum = sum + queue[i];
+    }
+
+    printf("Sum of queue elements = %d", sum);
+
+    return 0;
+}
+
+output
+Enter number of elements: 5
+Enter queue elements:
+10
+20
+30
+40
+50
+Sum of queue elements = 150
