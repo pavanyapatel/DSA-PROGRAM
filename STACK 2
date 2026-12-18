@@ -1,0 +1,38 @@
+A C program to find the sum of all elements in a stack using an array.
+#include <stdio.h>
+#define MAX 5
+
+int main()
+{
+    int stack[MAX], top = -1;
+    int i, n, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter stack elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &stack[i]);
+        top++;
+    }
+
+    for(i = 0; i <= top; i++)
+    {
+        sum = sum + stack[i];
+    }
+
+    printf("Sum of stack elements = %d", sum);
+
+    return 0;
+}
+output
+Enter number of elements: 5
+Enter stack elements:
+10
+20
+30
+40
+50
+Sum of stack elements = 150
